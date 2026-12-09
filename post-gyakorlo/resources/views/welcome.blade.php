@@ -16,7 +16,7 @@
                             @csrf
 
                             <label class="form-label" for="nev">Tanuló neve</label>
-                            <input class="from-control" type="text" name="nev" id="nev"
+                            <input class="form-control" type="text" name="nev" id="nev"
                                 value="{{ old('nev') }}">
                             @error('nev')
                                 <p class="text-danger">
@@ -34,7 +34,7 @@
                             </select>
 
                             <label class="form-label mt-3" for="lakhely">Tanuló lakhelye</label>
-                            <input class="from-control" type="text" name="lakhely" id="lakhely"
+                            <input class="form-control" type="text" name="lakhely" id="lakhely"
                                 value="{{ old('lakhely') }}">
                             @error('lakhely')
                                 <p class="text-danger">

@@ -30,7 +30,7 @@
                         <a class="nav-link" href="/autok">Autók</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/sineszek">Színészek</a>
+                        <a class="nav-link" href="/szineszek">Színészek</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/szallitasok">Szállítások</a>

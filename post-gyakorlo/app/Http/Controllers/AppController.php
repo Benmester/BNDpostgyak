@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 
 use App\Models\Tanulok;
 use App\Models\Szallitas;
+use App\Models\Autok;
+use App\Models\Szinesz;
 
 class AppController extends Controller
 {
@@ -43,4 +45,46 @@ class AppController extends Controller
         ]);
     }
 
+
+    public function Autok() {
+        $data = Autok::all();
+        return view('autok', [
+            'data' => $data
+        ]);
+    }
+
+    public function AutokBTN(Request $req) {
+        $req -> validate([
+            'rendszam'      => 'required|min:6|max:9',
+            'marka'         => 'required|min:2',
+            'tipus'         => 'required|min:2',
+            'szin'          => 'required|min:2'
+        ], [
+            'required'      => "Kötelező megadni!",
+            'rendszam.min'  => "Minimum 3 karakter legyen!",
+            'rendszam.max'  => "Maximum 9 karakter legyen!",
+            'marka.min'     => "Minimum 2 karakter legyen!",
+            'tipus.min'     => "Minimum 2 karakter legyen!",
+            'szin.min'      => "Minimum 2 karakter legyen!"
+        ]);
+
+        $data               = new Autok;
+        $data['rendszam']   = $req['rendszam'];
+        $data['marka']      = $req['marka'];
+        $data['tipus']      = $req['tipus'];
+        $data['evjarat']    = $req['evjarat'];
+        $data['szin']       = $req['szin'];
+
+        $data -> save();
+        return redirect('/autok') -> with([
+            'succes' => "Sikeres adatfeltöltés!"
+        ]);
+    }
+
+    public function Szineszek() {
+        $data = Szinesz::all();
+        return view('szineszek', [
+            'data' => $data
+        ]);
+    }
 }
