@@ -87,4 +87,30 @@ class AppController extends Controller
             'data' => $data
         ]);
     }
+
+    public function SzineszekBTN(Request $req) {
+        $req -> validate([
+            'nev'           => 'required|min:2',
+            'szuletes'      => 'required',
+            'nemzet'        => 'required|min:2'
+        ], [
+            'required'      => "Kötelező megadni!",
+            'min'           => "Minimum 2 karakter hosszó szöveg legyen!",
+        ]);
+
+        $data               = new Szinesz;
+        $data['nev']        = $req['nev'];
+        $data['szuletes']   = $req['szuletes'];
+        $data['nemzet']     = $req['nemzet'];
+        if ($req -> has('oscar_dij')) {
+            $data['oscar_dij']  = 'i';
+        } else {
+            $data['oscar_dij']  = 'n';
+        }
+
+        $data -> save();
+        return redirect('/szineszek') -> with([
+            'succes' => "Sikeres adatfeltöltés!"
+        ]);
+    }
 }

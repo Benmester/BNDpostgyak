@@ -3,7 +3,7 @@
 @section('content')
     <main class="container py-4 px-5">
         <section>
-            <h1>Autó hozzáadása</h1>
+            <h1>Színész hozzáadása</h1>
             <div class="row">
                 <div class="col-md-6 mb-3">
                     @session('succes')
@@ -25,7 +25,7 @@
                             @enderror
 
                             <label class="form-label" for="szuletes">Születési ideje:</label>
-                            <input class="form-control" type="input:date" name="szuletes" id="szuletes" min="1900-01-01"
+                            <input class="form-control" type="date" name="szuletes" id="szuletes" min="1900-01-01"
                                 max="{{ date('Y,m,d') }}" value="{{ old('szuletes') }}">
                             @error('szuletes')
                                 <p class="text-danger">
@@ -42,6 +42,17 @@
                                 </p>
                             @enderror
 
+                            <div class="form-check">
+                                <input class="form-check-input mt-3" type="checkbox" name="oscar" id="oscar"
+                                    @checked(old('oscar'))>
+                                <label class="form-check-label mt-3" for="oscar">Oscar-díjas?</label>
+                                @error('oscar')
+                                    <p class="text-danger">
+                                        {{ $message }}
+                                    </p>
+                                @enderror
+                            </div>
+
                             <button class="btn btn-dark mt-3" type="submit">Elküld</button>
                         </form>
                     </div>
@@ -50,18 +61,23 @@
                     <div class="table-responsive">
                         <table class="table table-striped table-bordered">
                             <tr>
-                                <th>Rendszám</th>
-                                <th>Márka</th>
-                                <th>Típus</th>
-                                <th>Évjárat</th>
-                                <th>Szín</th>
+                                <th>Név</th>
+                                <th>Születési idő</th>
+                                <th>Nemzet</th>
+                                <th>Oscar-díjas</th>
                             </tr>
                             @foreach ($data as $item)
                                 <tr>
                                     <td>{{ $item['nev'] }}</td>
                                     <td>{{ $item['szuletes'] }} </td>
                                     <td>{{ $item['nemzet'] }}</td>
-                                    <td>{{ $item['oscar_dij'] }}</td>
+                                    <td>
+                                        @if ($item['oscar_dij'] == 'i')
+                                            Oscar-díjas
+                                        @else
+                                            --
+                                        @endif
+                                    </td>
                                 </tr>
                             @endforeach
                         </table>
